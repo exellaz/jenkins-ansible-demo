@@ -1,0 +1,7 @@
+- name: Create a file to prove Jenkins can call Ansible
+  hosts: local
+  tasks:
+  - name: Create a test file in /tmp
+  ansible.builtin.copy:
+    content: "This file was created by Ansible, which was run by Jenkins!"
+    dest: /tmp/ansible_test.txt
